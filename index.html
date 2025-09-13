@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brewery Finder</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background: #fafafa; }
+        .brewery {
+            border: 1px solid #ddd; border-radius: 8px; padding: 10px;
+            margin: 10px auto; width: 60%; background: white;
+            box-shadow: 0 0 5px #aaa;
+        }
+    </style>
+</head>
+<body>
+    <h1>🍺 Brewery Finder</h1>
+    <form method="POST">
+        <input type="text" name="city" placeholder="Enter city" required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if city %}
+        <h2>Results for "{{ city }}"</h2>
+        {% if breweries %}
+            {% for b in breweries %}
+                <div class="brewery">
+                    <h3>{{ b['name'] }}</h3>
+                    <p><strong>Type:</strong> {{ b['brewery_type'] }}</p>
+                    <p><strong>City:</strong> {{ b['city'] }}, {{ b['state'] }}</p>
+                    <p><strong>Website:</strong> 
+                        {% if b['website_url'] %}
+                            <a href="{{ b['website_url'] }}" target="_blank">{{ b['website_url'] }}</a>
+                        {% else %}
+                            N/A
+                        {% endif %}
+                    </p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No breweries found in this city.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
